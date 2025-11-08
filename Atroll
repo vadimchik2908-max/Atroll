@@ -1,0 +1,94 @@
+html
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Мой сайт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            padding: 10px;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+        }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background-color: #575757;
+        }
+        section {
+            padding: 20px;
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+        /* Оформление для разделов */
+        #about {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="color: white; text-align: center;">Мой сайт</h1>
+        <nav>
+            <a href="#" data-tab="trams">Троллейбусы</a>
+            <a href="#" data-tab="players">Игроки</a>
+            <a href="#" data-tab="forum">Форум</a>
+            <a href="#" data-tab="rank">Ранг</a>
+            <a href="#" data-tab="about">О нас</a>
+        </nav>
+    </header>
+
+    <section id="trams" class="active">
+        <h2>Троллейбусы</h2>
+        <p>Информация о троллейбусах...</p>
+    </section>
+    <section id="players">
+        <h2>Игроки</h2>
+        <p>Информация о игроках...</p>
+    </section>
+    <section id="forum">
+        <h2>Форум</h2>
+        <p>Обсуждения, форумы...</p>
+    </section>
+    <section id="rank">
+        <h2>Ранг</h2>
+        <p>Информация о рангах...</p>
+    </section>
+    <section id="about">
+        <h2>О нас</h2>
+        <p>Подробнее о сайте и команде...</p>
+    </section>
+
+    <script>
+        // Скрипт для переключения вкладок
+        const links = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+
+        links.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const tab = e.target.dataset.tab;
+
+                sections.forEach(section => {
+                    section.classList.toggle('active', section.id === tab);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
